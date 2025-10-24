@@ -1,5 +1,6 @@
 package org.example.uberreviewservice.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Fetch;
@@ -14,6 +15,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler" , "bookings"})
 public class Driver extends BaseModel {
 
     private String name;
@@ -21,8 +23,11 @@ public class Driver extends BaseModel {
     @Column(nullable = false, unique = true)
     private String licenseNumber;
 
+    private String phoneNumber;
 
-    @OneToMany(mappedBy = "driver", fetch = FetchType.LAZY)          // it is basically used in composition like when one is attached to another and data is fetched then if it is eager by default lazy then join will be created on the associated table as well
+    private String address;
+
+    @OneToMany(mappedBy = "driver")          // it is basically used in composition like when one is attached to another and data is fetched then if it is eager by default lazy then join will be created on the associated table as well
     @Fetch(FetchMode.SUBSELECT)                   // this is to solve n+1 problem by executing only 2 queries
-    List<Booking> bookings =  new ArrayList<>();
+    private List<Booking> bookings;
 }

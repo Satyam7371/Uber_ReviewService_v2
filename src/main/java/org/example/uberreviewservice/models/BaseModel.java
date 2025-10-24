@@ -21,14 +21,14 @@ public abstract class BaseModel {
     protected Long id;
 
     @Column(nullable = false)                  // to make not null
-    @Temporal(TemporalType.TIMESTAMP)             // to autofill either with time / date or both
+    @Temporal(TemporalType.TIMESTAMP)             // tells spring about the formats of Date object to be stored i.e. Date / Time ? Timestamp
     @CreatedDate                            // only handle for object creation
     protected Date createdAt;
 
 
     @Column(nullable = false)
     @Temporal(TemporalType.TIMESTAMP)
-    @LastModifiedDate                          // handle the last updation
+    @LastModifiedDate                          // handle the last updation handle it for object update
     protected Date updatedAt;
 
 }

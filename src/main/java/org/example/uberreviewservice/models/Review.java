@@ -24,11 +24,14 @@ public class Review extends BaseModel{
     @Column(nullable = false)
     private String content;
 
-    @Column(nullable = false)
     private Double rating;
+
+    @OneToOne(cascade = {CascadeType.ALL}, fetch = FetchType.LAZY)
+    @JoinColumn(nullable = false)    // helps to keep no db get updated without booking, its a db level check
+    private Booking booking;     // we have defined a 1:1 relationship between booking and review
 
     @Override
     public String toString() {
-        return "Review" + " "  + this.content + " " + this.createdAt;
+        return "Review" + " "  + this.content + " " + this.rating + " " + " booking: " + this.booking.getId() + " " + this.createdAt;
     }
 }

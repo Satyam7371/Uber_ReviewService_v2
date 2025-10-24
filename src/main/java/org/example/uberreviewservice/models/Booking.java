@@ -1,5 +1,7 @@
 package org.example.uberreviewservice.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,10 +15,10 @@ import java.util.Date;
 @AllArgsConstructor
 public class Booking extends BaseModel {
 
-    @OneToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)          // cascade type persist is actually kind of to handle the creation of dependnt data automatically
-    private Review review;                      // we used composition here like has relationship with one to one mapping
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    private Review review;              // one to one relationship between booking and review
 
-    @Enumerated(value = EnumType.STRING)                     // it is used to map enum in sb either as type string or nnumber
+    @Enumerated(value = EnumType.STRING)                     // it is used to map enum in Db either as type string or nnumber
     private BookingStatus bookingStatus;
 
     @Temporal(value = TemporalType.TIMESTAMP)
@@ -27,11 +29,11 @@ public class Booking extends BaseModel {
 
     private Long totalDistance;
 
-    @ManyToOne
-    Driver driver;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Driver driver;
 
-    @ManyToOne
-    Passenger passenger;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Passenger passenger;
 
 
 }
