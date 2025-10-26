@@ -15,8 +15,6 @@ import java.util.Date;
 @AllArgsConstructor
 public class Booking extends BaseModel {
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
-    private Review review;              // one to one relationship between booking and review
 
     @Enumerated(value = EnumType.STRING)                     // it is used to map enum in Db either as type string or nnumber
     private BookingStatus bookingStatus;

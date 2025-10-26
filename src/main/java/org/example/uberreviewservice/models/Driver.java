@@ -25,7 +25,6 @@ public class Driver extends BaseModel {
 
     private String phoneNumber;
 
-    private String address;
 
     @OneToMany(mappedBy = "driver")          // it is basically used in composition like when one is attached to another and data is fetched then if it is eager by default lazy then join will be created on the associated table as well
     @Fetch(FetchMode.SUBSELECT)                   // this is to solve n+1 problem by executing only 2 queries
