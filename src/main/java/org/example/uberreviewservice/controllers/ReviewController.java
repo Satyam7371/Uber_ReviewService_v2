@@ -57,7 +57,12 @@ public class ReviewController {
     public ResponseEntity<?> findReviewById(@PathVariable Long reviewId) {
         try {
             Optional<Review> review = this.reviewService.findReviewById(reviewId);
-            return new ResponseEntity<>(review, HttpStatus.OK);
+            if(review.isPresent()) {
+                return new ResponseEntity<>(review, HttpStatus.OK);
+            }
+            else  {
+                return new ResponseEntity<>("Review not found", HttpStatus.NOT_FOUND);
+            }
         }catch (Exception e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
         }
